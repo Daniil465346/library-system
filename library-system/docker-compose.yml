@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: books_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    networks:
+      - library_net
+
+  book_service:
+    build:
+      context: .
+      dockerfile: book_service/Dockerfile
+    environment:
+      PROTOBUF_VERSION: 3.20.3
+      GRPC_VERSION: 1.48.2
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: books_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    depends_on:
+      - postgres
+    networks:
+      - library_net
+
+  user_service:
+    build:
+      context: .
+      dockerfile: user_service/Dockerfile
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:50053"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - library_net
+    depends_on:
+      - book_service
+
+  order_service:
+    build:
+      context: .
+      dockerfile: order_service/Dockerfile
+    networks:
+      - library_net
+    depends_on:
+      - book_service
+      - user_service
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "5000:5000"
+    networks:
+      - library_net
+    depends_on:
+      - order_service
+      - user_service
+      - book_service
+
+networks:
+  library_net:
+    driver: bridge

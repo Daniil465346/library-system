@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои заказы</title>
+    <link rel="stylesheet" href="../static/style.css">
+
+</head>
+<body>
+    <h1>Просмотр моих заказов</h1>
+    
+    <form method="POST">
+        <label>Введите ваш email:</label>
+        <input type="email" name="email" required>
+        <button type="submit">Показать заказы</button>
+    </form>
+    
+    {% if orders %}
+        <h2>Ваши заказы ({{ email }}):</h2>
+        {% for order in orders %}
+        <div class="order {% if order.returned %}returned{% endif %}">
+            <h3>{{ order.book_title }}</h3>
+            <p>ID книги: {{ order.book_id }}</p>
+            <p>Дата заказа: {{ order.order_date }}</p>
+            
+            {% if not order.returned %}
+            <form action="/return_book" method="POST">
+                <input type="hidden" name="book_id" value="{{ order.book_id }}">
+                <input type="hidden" name="email" value="{{ email }}">
+                <button type="submit">Вернуть книгу</button>
+            </form>
+            {% else %}
+            <p style="color: green; font-weight: bold;"> Книга возвращена</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>Нет активных заказов</p>
+    {% endif %}
+    
+    <div style="margin-top: 20px;">
+        <a href="/">← Вернуться к списку книг</a>
+    </div>
+</body>
+</html>

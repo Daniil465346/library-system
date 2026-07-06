@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package library;
+
+service BookService {
+  rpc GetBookInfo (BookRequest) returns (BookResponse);
+  rpc CheckAvailability (BookRequest) returns (AvailabilityResponse);
+  rpc GetAllBooks (Empty) returns (stream BookResponse);
+  rpc ReserveBook (BookRequest) returns (AvailabilityResponse);
+  rpc ReleaseBook (BookRequest) returns (AvailabilityResponse);
+  rpc ReturnBook (BookRequest) returns (AvailabilityResponse);
+}
+
+message BookRequest {
+  string book_id = 1;
+}
+
+message Empty {}
+
+message BookResponse {
+  string id = 1;
+  string title = 2;
+  string author = 3;
+  int32 year = 4;
+}
+
+message AvailabilityResponse {
+  bool is_available = 1;
+}

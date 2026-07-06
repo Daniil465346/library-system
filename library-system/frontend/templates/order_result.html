@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ваш заказ</title>
+    <link rel="stylesheet" href="../static/style.css">
+
+</head>
+<body>
+    <h1>Спасибо за заказ, {{ user_name }}!</h1>
+    <p>На email {{ user_email }} отправлено подтверждение</p>
+    
+    <h2>Ваши текущие заказы:</h2>
+    {% for order in orders %}
+    {% if order.user_email == user_email %}
+    <div class="order">
+        <h3>{{ order.book_title }}</h3>
+        <p>Номер заказа: {{ order.book_id }}</p>
+    </div>
+    {% endif %}
+    {% endfor %}
+    
+    <a href="/">Вернуться к списку книг</a>
+</body>
+</html>

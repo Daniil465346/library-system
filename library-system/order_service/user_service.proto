@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package library;
+
+service UserService {
+  rpc GetUserInfo (UserRequest) returns (UserResponse);
+  rpc CreateUser (CreateUserRequest) returns (UserResponse); // Новый метод
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message UserRequest {
+  string user_id = 1;
+}
+
+message UserResponse {
+  string user_id = 1;  // Добавлено поле ID
+  string name = 2;
+  string email = 3;
+  string status = 4;  // "active", "banned" и т.д.
+}

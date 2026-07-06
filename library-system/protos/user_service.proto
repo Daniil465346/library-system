@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package library;
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+  rpc GetUserInfo (UserRequest) returns (UserResponse);
+  rpc GetUserByEmail (UserEmailRequest) returns (UserResponse); 
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+}
+
+message UserRequest {
+  string user_id = 1;
+}
+
+message UserEmailRequest {
+  string email = 1;
+}
+
+message UserResponse {
+  string user_id = 1;
+  string name = 2;
+  string email = 3;
+  string status = 4;
+}

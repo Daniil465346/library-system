@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package library;
+
+service OrderService {
+    rpc CreateOrder (OrderRequest) returns (OrderResponse);
+    rpc GetUserOrders (UserOrdersRequest) returns (UserOrdersResponse);
+}
+
+message UserOrdersRequest {
+    string user_email = 1;
+}
+
+message OrderInfo {
+    string book_id = 1;
+    string order_date = 2;
+}
+
+message UserOrdersResponse {
+    repeated OrderInfo orders = 1;
+}
